@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Gönder</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+text-align:center;
+width:300px;
+}
+
+input{
+width:100%;
+padding:15px;
+font-size:18px;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:15px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#007aff;
+color:white;
+}
+
+button:active{
+transform:scale(0.96);
+}
+
+#status{
+margin-top:20px;
+font-size:16px;
+height:20px;
+}
+
+.success{
+color:green;
+animation:pop 0.5s;
+}
+
+@keyframes pop{
+0%{transform:scale(0.5);opacity:0}
+100%{transform:scale(1);opacity:1}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Ürün Gönder</h2>
+
+<input id="product" placeholder="Ürün yaz">
+
+<button onclick="gonder()">Gönder</button>
+
+<div id="status"></div>
+
+</div>
+
+<script>
+
+const API_URL="https://script.google.com/macros/s/AKfycbxQnCU8cuo5wgDIMOVluwkySTM9d8HS8Igk_fTsSuLYCzc_gD7dcdmreIOuZ5X2gU8H1Q/exec";
+
+function gonder(){
+
+const product=document.getElementById("product").value;
+
+if(product===""){
+return;
+}
+
+document.getElementById("status").innerText="Gönderiliyor...";
+
+fetch(API_URL,{
+method:"POST",
+body:JSON.stringify({
+action:"add",
+product:product
+})
+})
+.then(res=>res.text())
+.then(data=>{
+
+const status=document.getElementById("status");
+
+status.innerText="Gönderildi ✓";
+status.className="success";
+
+document.getElementById("product").value="";
+
+})
+.catch(()=>{
+document.getElementById("status").innerText="Hata oluştu";
+});
+
+}
+
+</script>
+
+</body>
+</html>
